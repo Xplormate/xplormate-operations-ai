@@ -618,3 +618,6 @@ details p{font-size:15.5px;line-height:1.7;color:var(--ink-2);max-width:700px;ma
   .hero-content{padding-top:186px}
 }
 @media(prefers-reduced-motion:reduce){.hero-hud-scene,.hud-marker,.hud-line line,.hud-line circle,.hud-readout,.hud-chip{animation:none}}
+.hero-problem{margin:26px 0 0;max-width:640px;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:rgba(244,240,230,.86);text-wrap:pretty}
+@media(max-width:760px){.hero-problem{font-size:17px;margin-top:18px}}
+.footer-programs{margin:14px 0 0;font:10.5px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(244,240,230,.6)}
