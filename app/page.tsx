@@ -58,7 +58,7 @@ const controls = [
 const pilotPath = [
   { when: "1 week", title: "Prototype", copy: "Built on your data and tried by your team on last month’s real cases." },
   { when: "3 weeks", title: "First workflow", copy: "Live on your systems and used by your team every day. The pilot ends here, and we review the results together." },
-  { when: "3 months", title: "Full system", copy: "If the pilot worked, we add more workflows across your plant on the same connections. If not, we stop." },
+  { when: "3 months", title: "More workflows", copy: "If the pilot worked, we add more workflows across your plant on the same connections. If not, we stop." },
 ];
 
 const faq = [
@@ -183,7 +183,7 @@ export default function Home() {
       <a className="wordmark" href="#top" aria-label="Xplormate home"><img className="brand-logo" src="/xplormate-logo.jpg" alt="" width="44" height="44" /><span>Xplormate<span className="brand-dot">.</span></span></a>
       <nav className={`site-nav${navOpen ? " is-open" : ""}`} id="site-navigation" aria-label="Main navigation"><a href="#example" onClick={closeNav}>Example</a><a href="#agents" onClick={closeNav}>Where agents help</a><a href="#pilot" onClick={closeNav}>Pilot</a><a href="#questions" onClick={closeNav}>FAQ</a></nav>
       <div className="header-actions">
-        <a className="header-cta" href="#contact" onClick={() => { closeNav(); track("cta_click", { location: "header" }); }}>Book a call <ArrowUpRight size={16} /></a>
+        <a className="header-cta" href="#contact" onClick={() => { closeNav(); track("cta_click", { location: "header" }); }}>Book a 30-minute call <ArrowUpRight size={16} /></a>
         <button className="mobile-nav-toggle" type="button" aria-label={navOpen ? "Close navigation" : "Open navigation"} aria-expanded={navOpen} aria-controls="site-navigation" onClick={() => setNavOpen((open) => !open)}>{navOpen ? <X size={18} /> : <Menu size={18} />}</button>
       </div>
     </div></header>
@@ -196,7 +196,7 @@ export default function Home() {
         <div className="grain" aria-hidden="true" />
         <div className="hero-content shell">
           <div className="hero-kicker"><span className="signal-pulse" /> FOR PLANT HEADS, COOs AND MDs</div>
-          <h1>AI agents for <em>manufacturing</em> operations.</h1>
+          <h1>AI agents for <em>manufacturing</em> operations.</h1><p className="hero-problem">Your systems already record the problem. Closing it still runs on calls, reminders and the morning meeting.</p>
           <div className="hero-actions">
             <p>Your team makes the decisions. Agents follow up on <RotatingWord words={["shortages", "breakdowns", "quality issues", "morning review actions"]} suffix="." /></p>
             <div className="hero-buttons"><a className="button button-amber" href="#contact" onClick={() => track("cta_click", { location: "hero" })}>Book a 30-minute call <ArrowRight size={18} /></a><a className="button button-ghost" href="#example" onClick={() => track("example_click", { location: "hero" })}>See an example</a></div>
@@ -204,10 +204,6 @@ export default function Home() {
         </div>
       </div>
     </section>
-
-    <section className="manifesto"><div className="shell">
-      <p data-reveal>Your systems already record the problem. Closing it still runs on <span>calls, reminders</span> and the morning meeting.</p>
-    </div></section>
 
     <span id="example" className="anchor-target" aria-hidden="true" />
     <OperatingLoop stages={agentRun} alertLabel="MATERIALS" alertTitle="Raw material short for Line 2 tomorrow" hint="SCROLL TO FOLLOW THE AGENT">
@@ -302,7 +298,7 @@ export default function Home() {
                 </div>
                 {leadError ? <p className="form-error" role="alert">{leadError}</p> : null}
                 <button className="button button-amber" type="submit" disabled={leadSubmitting} aria-busy={leadSubmitting}>
-                  {leadSubmitting ? "Sending…" : "Request a call"} <ArrowUpRight size={20} />
+                  {leadSubmitting ? "Sending…" : "Book a 30-minute call"} <ArrowUpRight size={20} />
                 </button>
                 <small className="form-note">We use your details only to reply.</small>
               </form>
@@ -321,7 +317,7 @@ export default function Home() {
 
     <footer className="site-footer"><div className="shell">
       <div className="footer-top">
-        <div className="footer-col footer-brand"><h2>Office</h2><address className="footer-address">BTM 2nd Stage, Bengaluru 560076</address></div>
+        <div className="footer-col footer-brand"><h2>Office</h2><address className="footer-address">BTM 2nd Stage, Bengaluru 560076</address><p className="footer-programs">Part of NVIDIA Inception and Razorpay Rize</p></div>
         <nav className="footer-col" aria-label="Contact"><h2>Contact</h2><a href={`mailto:${businessEmail}`}>Email</a><a href={linkedinProfile} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15} /></a></nav>
         <nav className="footer-col" aria-label="Legal"><h2>Legal</h2><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
       </div>
