@@ -37,9 +37,12 @@ export const metadata: Metadata = {
       "Agents that follow up on shortages, breakdowns and quality issues in the systems your plant already runs. Your team makes the decisions.",
   },
   icons: {
-    icon: "/xplormate-logo.jpg",
-    shortcut: "/xplormate-logo.jpg",
-    apple: "/xplormate-logo.jpg",
+    icon: [
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/favicon-32.png",
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
 };
 
