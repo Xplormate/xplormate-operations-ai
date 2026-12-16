@@ -18,17 +18,31 @@ const year = new Date().getFullYear();
 // Hero: each scene shows one clip, adds one entry to the agent card and marks the spot on the clip. Sample data only.
 const heroScenes: HeroScene[] = [
   { label: "Production", image: "/media/hero-planning.webp", video: "/media/hero-planning.mp4", alt: "Operator pressing buttons on a lit machine control panel", focus: [0.62, 0.52], readout: "OUTPUT BELOW PLAN", short: "Orders at risk", entry: { time: "07:30", area: "Production", text: "Output below plan. Affected orders flagged.", status: "done", statusLabel: "Done" } },
-  { label: "Quality", image: "/media/hero-weld.webp", video: "/media/hero-weld.mp4", alt: "Welder at work, sparks lighting a dark fabrication bay", focus: [0.59, 0.53], readout: "REPEAT DEFECT", short: "Repeat defect flagged", entry: { time: "09:12", area: "Quality", text: "Recurring weld defect flagged for review.", status: "done", statusLabel: "Done" } },
-  { label: "Maintenance", image: "/media/hero-maintenance.webp", video: "/media/hero-maintenance.mp4", alt: "Cutting head moving over a metal sheet", focus: [0.49, 0.72], readout: "REPAIR COMPLETE", short: "Trial run pending", entry: { time: "11:45", area: "Maintenance", text: "Repair complete. Trial run still pending.", status: "done", statusLabel: "Done" } },
+  { label: "Quality", image: "/media/hero-weld.webp", video: "/media/hero-weld.mp4", alt: "Welder at work, sparks lighting a dark fabrication bay", focus: [0.59, 0.53], readout: "REPEAT DEFECT", short: "Repeat defect flagged", entry: { time: "09:12", area: "Quality", text: "Recurring weld defect flagged for review.", status: "waiting", statusLabel: "Review needed" } },
+  { label: "Maintenance", image: "/media/hero-maintenance.webp", video: "/media/hero-maintenance.mp4", alt: "Cutting head moving over a metal sheet", focus: [0.49, 0.72], readout: "REPAIR COMPLETE", short: "Trial run pending", entry: { time: "11:45", area: "Maintenance", text: "Repair complete. Trial run still pending.", status: "waiting", statusLabel: "Trial pending" } },
   { label: "Materials", image: "/media/hero-materials.webp", video: "/media/hero-materials.mp4", alt: "Forklift moving through warehouse racking", focus: [0.5, 0.62], readout: "STOCK SHORT", short: "Alternative supply checked", entry: { time: "14:32", area: "Materials", text: "Shortage flagged. Alternative stock checked.", status: "done", statusLabel: "Done" } },
   { label: "Dispatch", image: "/media/hero-handover.webp", video: "/media/hero-handover.mp4", alt: "Plant operations team", focus: [0.5, 0.62], readout: "3 ORDERS AT RISK", short: "Dispatch review", entry: { time: "16:15", area: "Dispatch", text: "Three orders at risk. Revised dispatch plan drafted.", status: "waiting", statusLabel: "Needs approval" } },
 ];
 
 const agents: Area[] = [
   {
+    id: "planning",
+    label: "Planning",
+    index: "01",
+    icon: ChartColumn,
+    image: "/media/hero-planning.webp",
+    code: "FRIDAY · 2 HOURS SHORT",
+    title: "Can we promise Friday delivery?",
+    friction: "Machine availability, changeover times and open orders.",
+    ai: "The order needs six machine hours. Only four are free before dispatch. Flag the two-hour gap and check for another slot.",
+    human: "Choosing a slot and confirming the delivery date.",
+    measure: "Time to confirm a feasible delivery date",
+    question: "How do you check capacity before promising a date?"
+  },
+  {
     id: "production",
     label: "Production",
-    index: "01",
+    index: "02",
     icon: Factory,
     image: "/media/area-production.webp",
     code: "LINE 2 · SHIFT A",
@@ -42,7 +56,7 @@ const agents: Area[] = [
   {
     id: "maintenance",
     label: "Maintenance",
-    index: "02",
+    index: "03",
     icon: Wrench,
     image: "/media/area-maintenance.webp",
     code: "REPAIR COMPLETE",
@@ -56,7 +70,7 @@ const agents: Area[] = [
   {
     id: "quality",
     label: "Quality",
-    index: "03",
+    index: "04",
     icon: ShieldCheck,
     image: "/media/area-quality.webp",
     code: "LOT 0418 · HOLD",
@@ -70,9 +84,9 @@ const agents: Area[] = [
   {
     id: "procurement",
     label: "Procurement",
-    index: "04",
+    index: "05",
     icon: Truck,
-    image: "/media/hero-planning.webp",
+    image: "/media/hero-handover.webp",
     code: "PO · 2 DAYS LATE",
     title: "Which deliveries put orders at risk?",
     friction: "Supplier commitments, open orders and material needs.",
@@ -84,7 +98,7 @@ const agents: Area[] = [
   {
     id: "inventory",
     label: "Inventory",
-    index: "05",
+    index: "06",
     icon: Boxes,
     image: "/media/area-materials.webp",
     code: "LINE 2 · NEXT SHIFT",
@@ -98,7 +112,7 @@ const agents: Area[] = [
   {
     id: "handovers",
     label: "Shifts",
-    index: "06",
+    index: "07",
     icon: Repeat,
     image: "/media/area-handovers.webp",
     code: "SHIFT B → C",
@@ -112,7 +126,7 @@ const agents: Area[] = [
   {
     id: "energy",
     label: "Energy",
-    index: "07",
+    index: "08",
     icon: Zap,
     image: "/media/area-reporting.webp",
     code: "ENERGY · kWh / UNIT",
@@ -126,7 +140,7 @@ const agents: Area[] = [
   {
     id: "dispatch",
     label: "Dispatch",
-    index: "08",
+    index: "09",
     icon: ChartColumn,
     image: "/media/hero-materials.webp",
     code: "DISPATCH · 3 AT RISK",
@@ -141,11 +155,11 @@ const agents: Area[] = [
 
 // Sample agent run for the example section.
 const agentRun = [
-  { number: "01", time: "14:32", title: "Shortage spotted", copy: "The agent sees a raw-material shortage in the ERP against tomorrow’s plan for Line 2.", icon: CircleAlert },
-  { number: "02", time: "14:33", title: "Facts checked", copy: "It checks stock in other stores and open POs. One PO is two days late.", icon: Database },
-  { number: "03", time: "14:35", title: "Owners asked", copy: "It flags three affected orders, proposes a new run order for Line 2 and asks the buyer to confirm the supplier date by 17:00.", icon: Users },
-  { number: "04", time: "15:10", title: "Planner approves", copy: "The planner approves the new run order. The agent updates every owner.", icon: UserCheck },
-  { number: "05", time: "17:00", title: "Issue closed", copy: "The buyer confirms the supplier date and closes the issue.", icon: Check },
+  { number: "01", time: "14:32", title: "Shortage spotted", copy: "The agent compares tomorrow’s Line 2 plan with stock records and flags a shortage.", icon: CircleAlert },
+  { number: "02", time: "14:33", title: "Facts checked", copy: "It checks other stores and open purchase orders. One delivery is two days late.", icon: Database },
+  { number: "03", time: "14:35", title: "New plan proposed", copy: "It flags three affected orders, proposes a new run order for Line 2 and asks the buyer to confirm the supplier date by 17:00.", icon: Users },
+  { number: "04", time: "15:10", title: "Planner approves", copy: "The planner approves the new run order. The agent shares the revised schedule with production and dispatch.", icon: UserCheck },
+  { number: "05", time: "17:00", title: "Date confirmed", copy: "The buyer confirms the new delivery date and tracks the shipment until it arrives.", icon: Check },
 ];
 
 // Common plant systems, shown by category. Examples only: never describe them as partners or customers.
@@ -170,12 +184,11 @@ const pilotPath = [
 ];
 
 const faq = [
-  ["Will this replace my people?", "The agent helps your team investigate issues and coordinate work. Your people keep responsibility for critical decisions."],
-  ["Is this a finished product?", "No. We build the agent for your workflow during the pilot, on your systems and data. That’s why a pilot starts with one workflow."],
+  ["What if our workflow isn’t listed?", "Bring a recent example. We’ll look at the records your team used, who made the decision and where work slowed down."],
+  ["Is this a finished product?", "We’re at the pilot stage. The examples here use sample data. We design and test your agent with your team during the pilot."],
   ["Who will we work with?", "The person who scopes your pilot also builds it and stays with you until it ends."],
-  ["What do you need from us?", "One person who owns the workflow, access to the systems it touches and an hour a week."],
+  ["What do you need from us?", "Start with someone who knows the workflow and a recent example. Before a pilot, we agree on the records, access and time needed."],
   ["What does a pilot cost?", "It depends on the workflow and the systems involved. We agree the fee in writing before we start."],
-  ["What happens on the call?", "You walk us through one workflow that gets stuck. We tell you plainly whether an agent can help and, if it can, what a pilot would cover."],
 ];
 
 export default function Home() {
@@ -291,7 +304,7 @@ export default function Home() {
       <a className="wordmark" href="#top" aria-label="Xplormate home"><img className="brand-logo" src="/xplormate-logo.png" alt="" width="40" height="45" /><span>Xplormate</span></a>
       <nav className={`site-nav${navOpen ? " is-open" : ""}`} id="site-navigation" aria-label="Main navigation"><a href="#example" onClick={closeNav}>Example</a><a href="#agents" onClick={closeNav}>Where agents help</a><a href="#pilot" onClick={closeNav}>Pilot</a><a href="#questions" onClick={closeNav}>FAQ</a></nav>
       <div className="header-actions">
-        <a className="header-cta" href="#contact" onClick={() => { closeNav(); track("cta_click", { location: "header" }); }}>Book a 30-minute call <ArrowUpRight size={16} /></a>
+        <a className="header-cta" href="#contact" onClick={() => { closeNav(); track("cta_click", { location: "header" }); }}>Request a 30-minute call <ArrowUpRight size={16} /></a>
         <button className="mobile-nav-toggle" type="button" aria-label={navOpen ? "Close navigation" : "Open navigation"} aria-expanded={navOpen} aria-controls="site-navigation" onClick={() => setNavOpen((open) => !open)}>{navOpen ? <X size={18} /> : <Menu size={18} />}</button>
       </div>
     </div></header>
@@ -303,11 +316,11 @@ export default function Home() {
         <DotField className="hero-dots" color="255,206,128" gap={15} density={0.26} />
         <div className="grain" aria-hidden="true" />
         <div className="hero-content shell">
-          <div className="hero-kicker"><span className="signal-pulse" /> FOR PLANT HEADS, COOs AND MDs</div>
+          <div className="hero-kicker"><span className="signal-pulse" /> FOR PLANT LEADERS AND THEIR TEAMS</div>
           <h1>AI agents for <em>manufacturing</em> operations.</h1>
           <div className="hero-actions">
-            <p><span className="hero-problem">What’s holding up production? Which orders are at risk? What can your team do next?</span>We’re building AI agents to help plant teams investigate bottlenecks, assess their impact and coordinate action from planning to dispatch. Your team controls critical decisions.</p>
-            <div className="hero-buttons"><a className="button button-amber" href="#contact" onClick={() => track("cta_click", { location: "hero" })}>Discuss a pilot <ArrowRight size={18} /></a><a className="button button-ghost" href="#example" onClick={() => track("example_click", { location: "hero" })}>See an example</a></div>
+            <p><span className="hero-problem">From production planning to plant performance.</span>We’re building AI agents with plant teams to find bottlenecks, investigate causes and coordinate action. Each paid pilot starts with one workflow.</p>
+            <div className="hero-buttons"><a className="button button-amber" href="#contact" onClick={() => track("cta_click", { location: "hero" })}>Request a call <ArrowRight size={18} /></a><a className="button button-ghost" href="#example" onClick={() => track("example_click", { location: "hero" })}>See an example</a></div>
           </div>
         </div>
       </div>
@@ -321,13 +334,13 @@ export default function Home() {
 
     <section className="explorer" id="agents"><div className="shell">
       <div className="section-topline" data-reveal><span>02 / WHERE AGENTS HELP</span></div>
-      <div className="section-heading split-heading" data-reveal><h2>Where does your plant lose<br /><span className="dim">time, material or output?</span></h2><p>Explore eight possible starting points for a pilot. See what an agent could check and what your team would decide.</p></div>
+      <div className="section-heading split-heading" data-reveal><h2>Where does your plant lose<br /><span className="dim">time, material or output?</span></h2><p>Choose a plant area to see what an agent could check, what your team decides and how to measure the result.</p></div>
       <div data-reveal><AreaCarousel areas={agents} /></div>
     </div></section>
 
     <section className="systems-section" id="systems"><div className="shell">
       <div className="section-topline" data-reveal><span>03 / YOUR SYSTEMS</span></div>
-      <div className="section-heading split-heading" data-reveal><h2>Built around your existing systems.<br /><span className="dim">You stay in control.</span></h2><p>We start by mapping where your information lives, how your team works and who approves each action.</p></div>
+      <div className="section-heading split-heading" data-reveal><h2>Start with the tools you use.<br /><span className="dim">You stay in control.</span></h2><p>We start by mapping where your information lives, how your team works and who approves each action.</p></div>
       <div className="systems-map bracketed" data-reveal>
         <ToolConveyor groups={systemGroups} title="Example systems. We confirm compatibility during scoping." />
       </div>
@@ -343,7 +356,7 @@ export default function Home() {
         <div className="approach-head" data-reveal>
           <span className="approach-eyebrow">04 / HOW A PILOT RUNS</span>
           <h2>One plant. One recurring bottleneck.<br /><span>One measure of success.</span></h2>
-          <p>We build an AI agent for one workflow during a paid, fixed-scope pilot. We agree on the fee, timeline and measure of success before work begins.</p>
+          <p>Before we build, we agree on the scope, fee and timeline. Together we choose a result your team can measure.</p>
         </div>
         <ol className="pilot-path" data-reveal>
           {pilotPath.map((step, index) => (
@@ -355,7 +368,6 @@ export default function Home() {
             </li>
           ))}
         </ol>
-        <p className="pilot-path-note" data-reveal>Expansion is optional and outside the pilot scope.</p>
       </div>
     </div></section>
 
@@ -407,13 +419,13 @@ export default function Home() {
                 </div>
                 {leadError ? <p className="form-error" role="alert">{leadError}</p> : null}
                 <button className="button button-amber" type="submit" disabled={leadSubmitting} aria-busy={leadSubmitting}>
-                  {leadSubmitting ? "Sending…" : "Book a 30-minute call"} <ArrowUpRight size={20} />
+                  {leadSubmitting ? "Sending…" : "Request a 30-minute call"} <ArrowUpRight size={20} />
                 </button>
-                <small className="form-note">We use your details only to reply.</small>
+                <small className="form-note">We’ll email you to arrange a time.</small>
               </form>
             ) : (
               <div className="lead-success" ref={successRef} tabIndex={-1} role="status">
-                <p>Thanks. We’ll email you to fix a time for the 30-minute call.</p>
+                <p>Thanks. We’ll email you to arrange a time for the 30-minute call.</p>
                 <button className="text-button" type="button" onClick={() => { setLeadSubmitted(false); setLeadError(""); setLeadFieldErrors({}); }}>Send another enquiry</button>
               </div>
             )}

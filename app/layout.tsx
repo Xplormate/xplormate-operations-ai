@@ -19,11 +19,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Xplormate | AI Agents for Manufacturing Operations",
-  description: "Xplormate is building AI agents to help manufacturers identify bottlenecks, investigate operational issues and coordinate actions from planning to dispatch.",
+  description: "Xplormate is building AI agents for manufacturing operations, from planning to dispatch. Explore sample workflows and discuss a paid pilot for your plant.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Xplormate | AI Agents for Manufacturing Operations",
-    description: "Xplormate is building AI agents to help manufacturers identify bottlenecks, investigate operational issues and coordinate actions from planning to dispatch.",
+    description: "Xplormate is building AI agents for manufacturing operations, from planning to dispatch. Explore sample workflows and discuss a paid pilot for your plant.",
     url: "/",
     siteName: "Xplormate",
     type: "website",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Xplormate | AI Agents for Manufacturing Operations",
-    description: "Xplormate is building AI agents to help manufacturers identify bottlenecks, investigate operational issues and coordinate actions from planning to dispatch.",
+    description: "Xplormate is building AI agents for manufacturing operations, from planning to dispatch. Explore sample workflows and discuss a paid pilot for your plant.",
   },
   icons: {
     icon: [

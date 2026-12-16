@@ -10,7 +10,7 @@ type Props = {
   shown: number;
 };
 
-/** Hero card: a sample agent log that fills in scene by scene, ending on the one step a person must approve. */
+/** Hero card: a sample agent log that fills in scene by scene, ending on a dispatch approval request. */
 const AgentPanel = forwardRef<HTMLDivElement, Props>(function AgentPanel({ entries, shown }, ref) {
   const visible = entries.slice(0, shown);
   const done = visible.filter((entry) => entry.status === "done").length;
@@ -39,8 +39,8 @@ const AgentPanel = forwardRef<HTMLDivElement, Props>(function AgentPanel({ entri
         ))}
       </ol>
       <div className="agent-panel-foot" aria-hidden="true">
-        <span>{done} handled by the agent</span>
-        <span className={waiting ? "is-waiting" : undefined}>{waiting} waiting for a person</span>
+        <span>{done} {done === 1 ? "check" : "checks"} complete</span>
+        <span className={waiting ? "is-waiting" : undefined}>{waiting} awaiting action</span>
       </div>
     </div>
   );
