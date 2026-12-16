@@ -72,8 +72,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .site-header.is-scrolled .header-inner{background:rgba(250,248,243,.84);color:var(--ink);border-color:var(--line);box-shadow:0 10px 40px rgba(20,19,15,.08)}
 .site-header.is-scrolled .header-inner::before,.site-header.is-scrolled .header-inner::after{border-color:var(--line-2)}
 .wordmark{display:inline-flex;align-items:center;gap:10px;width:max-content;font-size:20px;font-weight:500;letter-spacing:-.04em}
-.brand-logo{width:30px;height:30px;border-radius:7px;object-fit:cover;display:block;flex:none}
-.brand-dot{color:var(--amber)}
+.brand-logo{width:auto;height:32px;border-radius:0;object-fit:contain;display:block;flex:none}
 .site-nav{display:flex;align-items:center;gap:4px;font-size:14px}
 .site-nav a{padding:8px 14px;border-radius:8px;opacity:.82;transition:opacity .2s,background .2s}
 .site-nav a:hover{opacity:1;background:rgba(255,255,255,.08)}

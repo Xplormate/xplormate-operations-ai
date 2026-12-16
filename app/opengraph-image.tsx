@@ -8,7 +8,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpengraphImage() {
-  const logo = `data:image/jpeg;base64,${(await readFile(join(process.cwd(), "public", "xplormate-logo.jpg"))).toString("base64")}`;
+  const logo = `data:image/png;base64,${(await readFile(join(process.cwd(), "public", "xplormate-logo.png"))).toString("base64")}`;
   return new ImageResponse(
     (
       <div
@@ -24,9 +24,8 @@ export default async function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", fontSize: 36, fontWeight: 700, letterSpacing: -1 }}>
-          <img src={logo} width={54} height={54} alt="" style={{ borderRadius: 12, marginRight: 16 }} />
+          <img src={logo} width={53} height={60} alt="" style={{ marginRight: 16 }} />
           <span>Xplormate</span>
-          <span style={{ color: "#ffb629", marginLeft: -2 }}>.</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 74, fontWeight: 700, lineHeight: 1.04, letterSpacing: -3 }}>
           <span>AI agents for</span>

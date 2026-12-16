@@ -18,8 +18,8 @@ export default function PrivacyPolicyPage() {
       <header className="legal-header">
         <div className="legal-shell legal-header-inner">
           <Link className="wordmark" href="/" aria-label="Xplormate home">
-            <img className="brand-logo" src="/xplormate-logo.jpg" alt="" width="44" height="44" />
-            <span>Xplormate<span className="brand-dot">.</span></span>
+            <img className="brand-logo" src="/xplormate-logo.png" alt="" width="40" height="45" />
+            <span>Xplormate</span>
           </Link>
           <Link className="legal-back" href="/"><span aria-hidden="true">←</span> Back to Xplormate</Link>
         </div>
@@ -86,7 +86,7 @@ export default function PrivacyPolicyPage() {
       </article>
 
       <footer className="legal-footer">
-        <div className="legal-shell"><Link href="/">Xplormate<span className="brand-dot">.</span></Link><span>AI agents for manufacturing operations.</span></div>
+        <div className="legal-shell"><Link href="/">Xplormate</Link><span>AI agents for manufacturing operations.</span></div>
       </footer>
     </main>
   );
