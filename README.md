@@ -162,4 +162,4 @@ Before pushing a website change:
 2. Check desktop and phone layouts, navigation, carousel controls, and keyboard access.
 3. Check reduced-motion behaviour when changing animation.
 4. Test enquiry validation and storage when changing the form or API.
-5. After deployment, confirm the deployed commit and the affected live pages.
+5. After merging, compare the latest commit on `main` with the source commit of the current Vercel Production deployment. A successful Preview only confirms the branch build. Verify that both `xplormate.com` and `www.xplormate.com` serve the new release and check the affected pages.
