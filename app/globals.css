@@ -631,3 +631,18 @@ details p{font-size:15.5px;line-height:1.7;color:var(--ink-2);max-width:700px;ma
   .area-card.is-active{flex-grow:10}
 }
 .contact-grid > div:first-child > p{max-width:39ch;line-height:1.55;margin:24px 0 0}
+
+/* Keep every workflow discoverable without interpreting icons. */
+.areas-tabs{flex:1;flex-wrap:wrap;gap:5px}
+.areas-tabs button{display:flex;align-items:center;justify-content:center;gap:6px;width:auto;padding:0 9px;font-size:14px}
+.areas-tabs button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:1200px){
+  .areas-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .areas-tabs button{min-height:42px}
+}
+@media(max-width:760px){
+  .areas-tabs{flex-basis:100%;gap:4px}
+  .areas-tabs button{padding:0 2px;font-size:13px;border-color:var(--line-2)}
+  .areas-tabs button svg{display:none}
+}
+@media(max-width:360px){.areas-tabs button{font-size:12px;letter-spacing:-.03em}}
