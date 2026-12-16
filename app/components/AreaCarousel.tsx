@@ -102,7 +102,7 @@ export default function AreaCarousel({ areas }: { areas: Area[] }) {
                 onClick={() => go(index)}
                 onKeyDown={(event) => onTabKey(event, index)}
               >
-                <Icon size={17} strokeWidth={1.6} /><span className="sr-only">{item.label}</span>
+                <Icon size={17} strokeWidth={1.6} /><span>{item.label}</span>
               </button>
             );
           })}
@@ -128,13 +128,13 @@ export default function AreaCarousel({ areas }: { areas: Area[] }) {
             <span className="area-card-code" aria-hidden="true">{item.code}</span>
             <span className="area-card-corners" aria-hidden="true" />
             <span className="area-card-label"><ArrowRight size={14} /> {item.label.toUpperCase()}</span>
-            <span className="area-card-title"><small>{item.label.toUpperCase()}</small>{item.title} <ArrowRight size={22} /></span>
+            <span className="area-card-title">{item.title}</span>
           </button>
         ))}
       </div>
 
       <div className="area-panel" id="area-panel" role="tabpanel" tabIndex={0} aria-labelledby={`area-tab-${area.id}`} key={area.id}>
-        <div className="area-panel-head"><span>{area.index} / {String(areas.length).padStart(2, "0")}</span><h3>{area.title}</h3></div>
+        <div className="area-panel-head"><span>{area.index} / {String(areas.length).padStart(2, "0")}</span><h3>{area.label}</h3></div>
         <div className="area-facts">
           <div><small>WHAT IT CHECKS</small><p>{area.friction}</p></div>
           <div><small>HOW AN AGENT COULD HELP</small><p>{area.ai}</p></div>
