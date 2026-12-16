@@ -136,9 +136,9 @@ export default function AreaCarousel({ areas }: { areas: Area[] }) {
       <div className="area-panel" id="area-panel" role="tabpanel" tabIndex={0} aria-labelledby={`area-tab-${area.id}`} key={area.id}>
         <div className="area-panel-head"><span>{area.index} / {String(areas.length).padStart(2, "0")}</span><h3>{area.title}</h3></div>
         <div className="area-facts">
-          <div><small>WHAT IT WATCHES</small><p>{area.friction}</p></div>
-          <div><small>WHAT IT DOES ON ITS OWN</small><p>{area.ai}</p></div>
-          <div><small>WAITS FOR YOUR APPROVAL</small><p>{area.human}</p></div>
+          <div><small>WHAT IT CHECKS</small><p>{area.friction}</p></div>
+          <div><small>HOW AN AGENT COULD HELP</small><p>{area.ai}</p></div>
+          <div><small>YOUR TEAM DECIDES</small><p>{area.human}</p></div>
         </div>
         <div className="area-footer">
           <div><small>WHAT WE’D MEASURE</small><strong>{area.measure}</strong></div>

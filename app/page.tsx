@@ -3,12 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
 import { track } from "@vercel/analytics";
-import { ArrowRight, ArrowUp, ArrowUpRight, ChartColumn, Check, ChevronDown, CircleAlert, Database, Menu, Repeat, ShieldCheck, UserCheck, Users, Wrench, X } from "lucide-react";
+import { Boxes, Truck, Zap, Factory, ArrowRight, ArrowUp, ArrowUpRight, ChartColumn, Check, ChevronDown, CircleAlert, Database, Menu, Repeat, ShieldCheck, UserCheck, Users, Wrench, X } from "lucide-react";
 import AreaCarousel, { type Area } from "./components/AreaCarousel";
 import DotField from "./components/DotField";
 import HeroStory, { type HeroScene } from "./components/HeroStory";
 import OperatingLoop from "./components/OperatingLoop";
-import RotatingWord from "./components/RotatingWord";
 import StickyCta from "./components/StickyCta";
 import ToolConveyor, { type ToolGroup } from "./components/ToolConveyor";
 
@@ -18,18 +17,126 @@ const year = new Date().getFullYear();
 
 // Hero: each scene shows one clip, adds one entry to the agent card and marks the spot on the clip. Sample data only.
 const heroScenes: HeroScene[] = [
-  { label: "Reporting", image: "/media/hero-planning.webp", video: "/media/hero-planning.mp4", alt: "Operator pressing buttons on a lit machine control panel", focus: [0.62, 0.52], readout: "DAILY REVIEW · 07:30", short: "Morning review sent", entry: { time: "07:30", area: "Reporting", text: "Morning review sent: 3 exceptions, 7 actions with owners", status: "done", statusLabel: "Done" } },
-  { label: "Quality", image: "/media/hero-weld.webp", video: "/media/hero-weld.mp4", alt: "Welder at work, sparks lighting a dark fabrication bay", focus: [0.59, 0.53], readout: "NCR-0418 · EVIDENCE 2/3", short: "CAPA owner reminded", entry: { time: "09:12", area: "Quality", text: "CAPA evidence missing. Owner reminded, due Thursday", status: "done", statusLabel: "Done" } },
-  { label: "Maintenance", image: "/media/hero-maintenance.webp", video: "/media/hero-maintenance.mp4", alt: "Cutting head moving over a metal sheet", focus: [0.49, 0.72], readout: "WR-2291 · NO RESPONSE 42 MIN", short: "Work order escalated", entry: { time: "11:40", area: "Maintenance", text: "Cutter 2 work order past response time. Escalated", status: "done", statusLabel: "Done" } },
-  { label: "Materials", image: "/media/hero-materials.webp", video: "/media/hero-materials.mp4", alt: "Forklift moving through warehouse racking", focus: [0.5, 0.62], readout: "PACKING FILM · 2 DAYS LEFT", short: "Order needs approval", entry: { time: "14:05", area: "Materials", text: "Packing film short for Friday. Order to backup supplier drafted", status: "waiting", statusLabel: "Needs approval" } },
+  { label: "Production", image: "/media/hero-planning.webp", video: "/media/hero-planning.mp4", alt: "Operator pressing buttons on a lit machine control panel", focus: [0.62, 0.52], readout: "OUTPUT BELOW PLAN", short: "Orders at risk", entry: { time: "07:30", area: "Production", text: "Output below plan. Affected orders flagged.", status: "done", statusLabel: "Done" } },
+  { label: "Quality", image: "/media/hero-weld.webp", video: "/media/hero-weld.mp4", alt: "Welder at work, sparks lighting a dark fabrication bay", focus: [0.59, 0.53], readout: "REPEAT DEFECT", short: "Repeat defect flagged", entry: { time: "09:12", area: "Quality", text: "Recurring weld defect flagged for review.", status: "done", statusLabel: "Done" } },
+  { label: "Maintenance", image: "/media/hero-maintenance.webp", video: "/media/hero-maintenance.mp4", alt: "Cutting head moving over a metal sheet", focus: [0.49, 0.72], readout: "REPAIR COMPLETE", short: "Trial run pending", entry: { time: "11:45", area: "Maintenance", text: "Repair complete. Trial run still pending.", status: "done", statusLabel: "Done" } },
+  { label: "Materials", image: "/media/hero-materials.webp", video: "/media/hero-materials.mp4", alt: "Forklift moving through warehouse racking", focus: [0.5, 0.62], readout: "STOCK SHORT", short: "Alternative supply checked", entry: { time: "14:32", area: "Materials", text: "Shortage flagged. Alternative stock checked.", status: "done", statusLabel: "Done" } },
+  { label: "Dispatch", image: "/media/hero-handover.webp", video: "/media/hero-handover.mp4", alt: "Plant operations team", focus: [0.5, 0.62], readout: "3 ORDERS AT RISK", short: "Dispatch review", entry: { time: "16:15", area: "Dispatch", text: "Three orders at risk. Revised dispatch plan drafted.", status: "waiting", statusLabel: "Needs approval" } },
 ];
 
-// Where agents help. In the carousel: friction = what it watches, ai = what it handles on its own, human = what waits for approval.
 const agents: Area[] = [
-  { id: "quality", label: "Quality", index: "01", icon: ShieldCheck, image: "/media/area-quality.webp", code: "NCR-0418\nCAPA · OPEN\nEVIDENCE 2/3", title: "CAPA follow-up", friction: "NCRs, CAPAs and audit findings in your quality system.", ai: "Assigns owners, collects evidence, reminds before due dates and flags overdue items ahead of audits.", human: "Closing a CAPA and deciding what happens to held material.", measure: "Time from issue to verified closure", question: "Where are issues, actions and evidence recorded today?" },
-  { id: "maintenance", label: "Maintenance", index: "02", icon: Wrench, image: "/media/area-maintenance.webp", code: "WR-2291\nPRIORITY · B\nSPARES ✓", title: "Breakdown follow-up", friction: "Breakdowns and work orders in your maintenance system.", ai: "Updates work orders, checks spares, escalates when response time is missed and tells planning which orders are at risk.", human: "Taking a machine down or buying spares.", measure: "Open-request age and repeat follow-ups", question: "How does a breakdown move from report to confirmed fix?" },
-  { id: "handovers", label: "Production", index: "03", icon: Repeat, image: "/media/area-handovers.webp", code: "SHIFT B → C\nOPEN ITEMS · 5\nACK 3/5", title: "Shift handover", friction: "Shift logs and open issues.", ai: "Builds the handover, carries open items to the next shift with owners and asks for acknowledgement.", human: "Marking an issue closed.", measure: "Open items missed or explained twice", question: "How is acknowledgement captured between shifts today?" },
-  { id: "reporting", label: "Reporting", index: "04", icon: ChartColumn, image: "/media/area-reporting.webp", code: "DAILY · 07:30\nEXCEPTIONS · 3\nACTIONS · 7", title: "Morning review", friction: "Plan versus actual, downtime, quality and dispatch.", ai: "Prepares the morning review with exceptions and owners, and tracks every action point until it’s closed.", human: "Sending the review to anyone outside the plant.", measure: "Preparation time and open action points", question: "Which morning report takes the most manual work?" },
+  {
+    id: "production",
+    label: "Production",
+    index: "01",
+    icon: Factory,
+    image: "/media/area-production.webp",
+    code: "LINE 2 · SHIFT A",
+    title: "Why is output below plan?",
+    friction: "Shift targets, actual output and stop logs.",
+    ai: "Compare time lost to stoppages and slow cycles. Flag affected orders for the planner.",
+    human: "Resequencing production or moving an order.",
+    measure: "Time to identify affected orders",
+    question: "Which line fell behind on the last shift?"
+  },
+  {
+    id: "maintenance",
+    label: "Maintenance",
+    index: "02",
+    icon: Wrench,
+    image: "/media/area-maintenance.webp",
+    code: "REPAIR COMPLETE",
+    title: "What’s delaying restart?",
+    friction: "Work orders, trial runs and inspection records.",
+    ai: "Check for missing trial results and alert the team responsible for the next check.",
+    human: "Authorising the line to restart.",
+    measure: "Time from repair to restart",
+    question: "What happened after the last repair?"
+  },
+  {
+    id: "quality",
+    label: "Quality",
+    index: "03",
+    icon: ShieldCheck,
+    image: "/media/area-quality.webp",
+    code: "LOT 0418 · HOLD",
+    title: "Why are rejects recurring?",
+    friction: "Defect codes, batch records and process changes.",
+    ai: "Compare defects by machine, material lot and shift. Flag patterns for the quality team to investigate.",
+    human: "Confirming the cause and releasing a batch.",
+    measure: "Rejection rate by defect type",
+    question: "Which defect keeps coming back?"
+  },
+  {
+    id: "procurement",
+    label: "Procurement",
+    index: "04",
+    icon: Truck,
+    image: "/media/hero-planning.webp",
+    code: "PO · 2 DAYS LATE",
+    title: "Which deliveries put orders at risk?",
+    friction: "Supplier commitments, open orders and material needs.",
+    ai: "Match late deliveries to production orders and draft options for the buyer.",
+    human: "Changing suppliers or placing an order.",
+    measure: "Time to confirm a revised delivery date",
+    question: "How do you learn a supplier will be late?"
+  },
+  {
+    id: "inventory",
+    label: "Inventory",
+    index: "05",
+    icon: Boxes,
+    image: "/media/area-materials.webp",
+    code: "LINE 2 · NEXT SHIFT",
+    title: "Is there enough stock for the next shift?",
+    friction: "Available stock, reservations and upcoming jobs.",
+    ai: "Compare requirements with unallocated stock across stores and suggest transfers.",
+    human: "Authorising transfers or material substitutions.",
+    measure: "Shortages caught before shift start",
+    question: "How do you check material readiness?"
+  },
+  {
+    id: "handovers",
+    label: "Shifts",
+    index: "06",
+    icon: Repeat,
+    image: "/media/area-handovers.webp",
+    code: "SHIFT B → C",
+    title: "What’s still open at handover?",
+    friction: "Shift logs, open actions and acknowledgements.",
+    ai: "Summarise unresolved issues, flag missing owners and ask the incoming shift to acknowledge them.",
+    human: "Assigning staff and closing issues.",
+    measure: "Open issues missed at handover",
+    question: "What did the incoming shift have to chase?"
+  },
+  {
+    id: "energy",
+    label: "Energy",
+    index: "07",
+    icon: Zap,
+    image: "/media/area-reporting.webp",
+    code: "ENERGY · kWh / UNIT",
+    title: "Why is energy use per unit rising?",
+    friction: "Meter readings, operating hours and good units produced.",
+    ai: "Compare similar runs, flag unusual idle consumption and share the time window with utilities.",
+    human: "Changing equipment settings or operating schedules.",
+    measure: "kWh per good unit",
+    question: "Which lines have separate meter readings?"
+  },
+  {
+    id: "dispatch",
+    label: "Dispatch",
+    index: "08",
+    icon: ChartColumn,
+    image: "/media/hero-materials.webp",
+    code: "DISPATCH · 3 AT RISK",
+    title: "What’s holding up dispatch?",
+    friction: "Promised dates, quality releases and packing status.",
+    ai: "Identify orders awaiting clearance or packing and alert the warehouse before the loading cutoff.",
+    human: "Releasing shipments and changing delivery commitments.",
+    measure: "Orders ready by the loading cutoff",
+    question: "Which order missed its last dispatch slot?"
+  },
 ];
 
 // Sample agent run for the example section.
@@ -50,19 +157,20 @@ const systemGroups: ToolGroup[] = [
 ];
 
 const controls = [
-  { title: "You approve key steps", copy: "Changes to the plan, orders and anything sent outside the plant wait for a person." },
-  { title: "Every action is logged", copy: "You can see what the agent did and who approved it." },
-  { title: "Your data stays yours", copy: "Used only for your plant’s work. Access starts read-only and you can remove it any time." },
+  { title: "You approve key steps", copy: "Your team approves plan changes, orders, quality releases and external messages." },
+  { title: "Traceable actions", copy: "We agree how to record actions, recommendations and approvals for each pilot." },
+  { title: "Controlled access", copy: "We start with read-only access to the information the workflow needs. Your team can revoke access." },
 ];
 
 const pilotPath = [
-  { when: "1 week", title: "Prototype", copy: "Built on your data and tried by your team on last month’s real cases." },
-  { when: "3 weeks", title: "First workflow", copy: "Live on your systems and used by your team every day. The pilot ends here, and we review the results together." },
-  { when: "3 months", title: "More workflows", copy: "If the pilot worked, we add more workflows across your plant on the same connections. If not, we stop." },
+  { when: "01", title: "Map the problem", copy: "Trace one recent disruption. Agree on a baseline, such as the time it took to identify affected orders." },
+  { when: "02", title: "Build and test", copy: "We build the agent around your workflow and test it with your team on past cases." },
+  { when: "03", title: "Run and measure", copy: "Try the workflow with your team, compare results with the baseline and review what changed." },
+  { when: "After the pilot", title: "Decide whether to expand", copy: "Consider another workflow only if the first pilot demonstrates enough value." },
 ];
 
 const faq = [
-  ["Will this replace my people?", "No. It takes the routine follow-up off them."],
+  ["Will this replace my people?", "The agent helps your team investigate issues and coordinate work. Your people keep responsibility for critical decisions."],
   ["Is this a finished product?", "No. We build the agent for your workflow during the pilot, on your systems and data. That’s why a pilot starts with one workflow."],
   ["Who will we work with?", "The person who scopes your pilot also builds it and stays with you until it ends."],
   ["What do you need from us?", "One person who owns the workflow, access to the systems it touches and an hour a week."],
@@ -198,8 +306,8 @@ export default function Home() {
           <div className="hero-kicker"><span className="signal-pulse" /> FOR PLANT HEADS, COOs AND MDs</div>
           <h1>AI agents for <em>manufacturing</em> operations.</h1>
           <div className="hero-actions">
-            <p><span className="hero-problem">Your systems already record the problem. Closing it still runs on calls, reminders and the morning meeting.</span>Your team makes the decisions. Agents follow up on <RotatingWord words={["shortages", "breakdowns", "quality issues", "morning review actions"]} suffix="." /></p>
-            <div className="hero-buttons"><a className="button button-amber" href="#contact" onClick={() => track("cta_click", { location: "hero" })}>Book a 30-minute call <ArrowRight size={18} /></a><a className="button button-ghost" href="#example" onClick={() => track("example_click", { location: "hero" })}>See an example</a></div>
+            <p><span className="hero-problem">What’s holding up production? Which orders are at risk? What can your team do next?</span>We’re building AI agents to help plant teams investigate bottlenecks, assess their impact and coordinate action from planning to dispatch. Your team controls critical decisions.</p>
+            <div className="hero-buttons"><a className="button button-amber" href="#contact" onClick={() => track("cta_click", { location: "hero" })}>Discuss a pilot <ArrowRight size={18} /></a><a className="button button-ghost" href="#example" onClick={() => track("example_click", { location: "hero" })}>See an example</a></div>
           </div>
         </div>
       </div>
@@ -208,20 +316,20 @@ export default function Home() {
     <span id="example" className="anchor-target" aria-hidden="true" />
     <OperatingLoop stages={agentRun} alertLabel="MATERIALS" alertTitle="Raw material short for Line 2 tomorrow" hint="SCROLL TO FOLLOW THE AGENT">
       <div className="section-topline"><span>01 / EXAMPLE</span><span>SAMPLE DATA</span></div>
-      <div className="section-heading split-heading signal-heading"><h2>One shortage.<br /><span className="dim">Handled before the next shift.</span></h2><p>How an agent would handle it, step by step.</p></div>
+      <div className="section-heading split-heading signal-heading"><h2>Three orders at risk.<br /><span className="dim">What should run next?</span></h2><p>See how an agent could help a planner respond to a material shortage on Line 2.</p></div>
     </OperatingLoop>
 
     <section className="explorer" id="agents"><div className="shell">
       <div className="section-topline" data-reveal><span>02 / WHERE AGENTS HELP</span></div>
-      <div className="section-heading split-heading" data-reveal><h2>Four more places<br /><span className="dim">a pilot could start.</span></h2><p>Pick an area to see what its agent would watch, handle and leave to your team.</p></div>
+      <div className="section-heading split-heading" data-reveal><h2>Where does your plant lose<br /><span className="dim">time, material or output?</span></h2><p>Explore eight possible starting points for a pilot. See what an agent could check and what your team would decide.</p></div>
       <div data-reveal><AreaCarousel areas={agents} /></div>
     </div></section>
 
     <section className="systems-section" id="systems"><div className="shell">
       <div className="section-topline" data-reveal><span>03 / YOUR SYSTEMS</span></div>
-      <div className="section-heading split-heading" data-reveal><h2>Works on what you already run.<br /><span className="dim">You stay in control.</span></h2><p>Your ERP, MES, quality and maintenance systems stay as they are. An agent connects only to what its workflow needs.</p></div>
+      <div className="section-heading split-heading" data-reveal><h2>Built around your existing systems.<br /><span className="dim">You stay in control.</span></h2><p>We start by mapping where your information lives, how your team works and who approves each action.</p></div>
       <div className="systems-map bracketed" data-reveal>
-        <ToolConveyor groups={systemGroups} title="Systems an agent could work with." />
+        <ToolConveyor groups={systemGroups} title="Example systems. We confirm compatibility during scoping." />
       </div>
       <ul className="control-points" data-reveal>
         {controls.map((item) => <li key={item.title}><h3>{item.title}</h3><p>{item.copy}</p></li>)}
@@ -234,8 +342,8 @@ export default function Home() {
         <div className="grain" aria-hidden="true" />
         <div className="approach-head" data-reveal>
           <span className="approach-eyebrow">04 / HOW A PILOT RUNS</span>
-          <h2>Pick one workflow.<br /><span>See if it works.</span></h2>
-          <p>A small paid pilot at one plant, with a fixed scope, measured against your own records.</p>
+          <h2>One plant. One recurring bottleneck.<br /><span>One measure of success.</span></h2>
+          <p>We build an AI agent for one workflow during a paid, fixed-scope pilot. We agree on the fee, timeline and measure of success before work begins.</p>
         </div>
         <ol className="pilot-path" data-reveal>
           {pilotPath.map((step, index) => (
@@ -247,7 +355,7 @@ export default function Home() {
             </li>
           ))}
         </ol>
-        <p className="pilot-path-note" data-reveal>Times count from the day system access is ready.</p>
+        <p className="pilot-path-note" data-reveal>Expansion is optional and outside the pilot scope.</p>
       </div>
     </div></section>
 
@@ -261,7 +369,8 @@ export default function Home() {
         <div className="shell contact-grid">
           <div>
             <div className="section-topline"><span>06 / CONTACT</span></div>
-            <h2>Tell us where work <em>gets stuck in your plant.</em></h2>
+            <h2>What keeps slowing <em>your plant down?</em></h2>
+            <p>Bring one recurring challenge. In 30 minutes, we’ll explore how your team handles it today and whether an AI agent could help.</p>
           </div>
           <div className="contact-content">
             {!leadSubmitted ? (
@@ -291,7 +400,7 @@ export default function Home() {
                     {leadFieldErrors.role ? <small className="field-error" id="lead-role-error">{leadFieldErrors.role}</small> : null}
                   </label>
                   <label className={`field-wide${leadFieldErrors.challenge ? " has-error" : ""}`} htmlFor="lead-challenge">
-                    <span>Which workflow should we look at first? <i className="optional-mark">optional</i></span>
+                    <span>What happened the last time work got stuck? <i className="optional-mark">optional</i></span>
                     <textarea id="lead-challenge" name="challenge" rows={4} maxLength={2000} placeholder="e.g. Every morning our planner checks the ERP and calls suppliers to find which orders are short on material." aria-invalid={Boolean(leadFieldErrors.challenge)} aria-describedby={leadFieldErrors.challenge ? "lead-challenge-error" : undefined} />
                     {leadFieldErrors.challenge ? <small className="field-error" id="lead-challenge-error">{leadFieldErrors.challenge}</small> : null}
                   </label>
