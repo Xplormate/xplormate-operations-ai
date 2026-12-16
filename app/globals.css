@@ -561,7 +561,7 @@ details p{font-size:15.5px;line-height:1.7;color:var(--ink-2);max-width:700px;ma
 .hero-actions .rotating-word{justify-items:start}
 
 /* Pilot path: three time-boxed steps on one line */
-.pilot-path{position:relative;z-index:2;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.pilot-path{position:relative;z-index:2;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
 .pilot-path::before,.pilot-path::after{content:"";position:absolute;left:0;right:0;top:7px;height:1px}
 .pilot-path::before{background:rgba(244,240,230,.18)}
 .pilot-path::after{background:linear-gradient(90deg,var(--amber),rgba(255,182,41,.4));transform-origin:left;transition:transform 1.8s var(--ease) .2s}
@@ -621,3 +621,13 @@ details p{font-size:15.5px;line-height:1.7;color:var(--ink-2);max-width:700px;ma
 @media(max-width:760px){.hero-problem{font-size:18px}}
 @media(min-width:1081px) and (max-width:1279px){.hero-actions>p{max-width:440px}}
 .footer-programs{margin:14px 0 0;font:10.5px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(244,240,230,.6)}
+
+/* Leave room for all eight plant areas on smaller screens. */
+@media(max-width:760px){
+  .areas-tabs{gap:0}
+  .areas-tabs button{width:min(38px,12.5%);padding:0}
+}
+@media(min-width:761px) and (max-width:1100px){
+  .area-card.is-active{flex-grow:10}
+}
+.contact-grid > div:first-child > p{max-width:39ch;line-height:1.55;margin:24px 0 0}
